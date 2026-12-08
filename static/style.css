@@ -1,0 +1,333 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, #294b87, transparent 45%),
+        linear-gradient(135deg, #101d36, #172e52, #243f69);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+    color: #1e293b;
+}
+
+/* =========================================
+   2. MAIN CONTAINER
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+}
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+header {
+    margin-bottom: 32px;
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.8px;
+}
+
+header p {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+/* =========================================
+   4. CONVERTER CARD
+========================================= */
+
+.converter-card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 42px;
+    border-radius: 22px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.converter-card h2 {
+    color: #172554;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 25px;
+}
+
+/* =========================================
+   5. INPUT AREA
+========================================= */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.input-group label {
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    font-size: 16px;
+    outline: none;
+    background: #f8fafc;
+    color: #0f172a;
+    transition: all 0.25s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: #3b82f6;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.13);
+}
+
+/* =========================================
+   6. CONVERT BUTTON
+========================================= */
+
+#convert_button {
+    width: 100%;
+    padding: 17px;
+    margin-top: 26px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 7px 18px rgba(37, 99, 235, 0.22);
+}
+
+#convert_button:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.3);
+}
+
+#convert_button:active {
+    transform: translateY(0);
+}
+
+#convert_button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   7. CONVERSION RESULT
+========================================= */
+
+.result-section {
+    margin-top: 28px;
+    padding: 30px 22px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #eff6ff, #e0ecff);
+    border: 1px solid #dbeafe;
+    text-align: center;
+    animation: fadeIn 0.35s ease;
+}
+
+.result-section p {
+    color: #475569;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.result-section h2 {
+    color: #1d4ed8;
+    font-size: 36px;
+    font-weight: 750;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   8. ERROR AND LOADING MESSAGES
+========================================= */
+
+.error-message {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 14px;
+    text-align: left;
+}
+
+.loading {
+    margin-top: 22px;
+    padding: 14px;
+    text-align: center;
+    color: #2563eb;
+    background: #eff6ff;
+    border-radius: 10px;
+    font-size: 14px;
+    animation: pulse 1.5s infinite;
+}
+
+.hidden {
+    display: none;
+}
+
+/* =========================================
+   9. EXAMPLE REQUESTS
+========================================= */
+
+.examples {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.examples h3 {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.example-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.example-button {
+    padding: 11px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(8px);
+}
+
+.example-button:hover {
+    background: #ffffff;
+    color: #1d4ed8;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   10. FOOTER
+========================================= */
+
+footer {
+    margin-top: 30px;
+    color: #cbd5e1;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================
+   11. ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.65;
+    }
+}
+
+/* =========================================
+   12. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 14px;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .converter-card {
+        padding: 25px 20px;
+        border-radius: 17px;
+    }
+
+    .converter-card h2 {
+        font-size: 21px;
+    }
+
+    input {
+        font-size: 15px;
+    }
+
+    .result-section {
+        padding: 24px 15px;
+    }
+
+    .result-section h2 {
+        font-size: 28px;
+    }
+
+    .example-button {
+        font-size: 12px;
+        padding: 10px 13px;
+    }
+}

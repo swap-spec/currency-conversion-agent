@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Currency Converter Agent</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>💱 Currency Converter Agent</h1>
+            <p>Convert currencies using natural language</p>
+        </header>
+
+        <main class="converter-card">
+
+            <h2>Currency Conversion</h2>
+
+            <div class="input-group">
+
+                <label for="user_input">
+                    Enter your conversion request
+                </label>
+
+                <input
+                    type="text"
+                    id="user_input"
+                    placeholder="Example: 100 USD to INR"
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <button id="convert_button" type="button">
+                Convert Currency
+            </button>
+
+            <div id="loading" class="loading hidden">
+                Understanding your request and fetching exchange rates...
+            </div>
+
+            <div id="error_message" class="error-message hidden"></div>
+
+            <div id="result_section" class="result-section hidden">
+
+                <p>Converted Amount</p>
+
+                <h2 id="converted_amount"></h2>
+
+                <p id="exchange_rate"></p>
+
+                <p id="conversion_date"></p>
+
+            </div>
+
+        </main>
+
+        <section class="examples">
+
+    <h3>Try these examples</h3>
+
+    <div class="example-list">
+
+        <button type="button" class="example-button"
+                data-example="100 USD to INR">
+            100 USD to INR
+        </button>
+
+        <button type="button" class="example-button"
+                data-example="50 euros to yen">
+            50 euros to yen
+        </button>
+
+        <button type="button" class="example-button"
+                data-example="Convert 200 dollars into rupees">
+            Convert 200 dollars into rupees
+        </button>
+
+        <button type="button" class="example-button"
+                data-example="How much INR will I get for 100 USD?">
+            How much INR will I get for 100 USD?
+        </button>
+
+        <button type="button" class="example-button"
+                data-example="75 GBP to USD">
+            75 GBP to USD
+        </button>
+
+    </div>
+
+</section>
+
+        <footer>
+            <p>Powered by Currency Converter Agent</p>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
